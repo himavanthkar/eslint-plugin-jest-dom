@@ -167,7 +167,10 @@ export const create = (context) => {
 
       if (node.arguments[0].value === "aria-valuenow") {
         const expectCall = node.callee.object.object ?? node.callee.object;
-        const { query, queryArg } = getQueryNodeFrom(context, expectCall.arguments[0]);
+        const { query, queryArg } = getQueryNodeFrom(
+          context,
+          expectCall.arguments[0],
+        );
 
         if (/ByRole$/.test(query) && rolesWithoutValue.includes(queryArg)) {
           return;
